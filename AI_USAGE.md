@@ -1,22 +1,19 @@
-# AI usage: dsc26-cyb-w07
-
-Keep the three headings below exactly as they are. The grader stops and scores 0 if this file is
-missing or any of the three headings is missing. It does not score what you write; your Track
-Mentor reads it, and the W8 defence can ask about it.
+# AI Usage
 
 ## Tools
 
-<!-- Which AI tools you used (or "none"), and for which parts of the task. -->
+- **ChatGPT:** Used to understand the task requirements, help implement `secrets.py`, `redact.py`, and `timeline.py`, and review the code for potential issues.
+- **Python and pytest:** Used to run the public tests and verify the implementation. All 5 public tests passed.
+- **Manual review:** The original starter files, fixtures, and function requirements were checked to make sure the implementation matched the task.
 
 ## What AI got wrong
 
-<!-- At least one thing an AI tool got wrong that you changed, and how you noticed:
-     a test, the docs, running it. -->
+- The first implementation did not correctly preserve some definitions and structures already provided in the original starter files, including the dataclasses and governorate codes.
+- The first draft also changed some fixture and test files. I discarded those changes and restored the original DSC-provided fixtures and tests.
+- I corrected these issues after comparing the implementation with the original starter repository and ran the public tests again.
 
 ## In my own words
 
-<!-- One or two sentences each, written without AI. -->
+1. The Nginx log shows the download request at 23:40:10 with a +0300 offset, which equals 20:40:10 UTC. The app log confirms the same download at 20:40:10.511Z, supporting the first 23:41 occurrence in the Wazuh log (20:41:05 UTC), not the second one.
 
-1. Your timeline places the Wazuh "download burst" at 20:41:05 UTC. What evidence in the other two logs supports choosing the first 23:41 rather than the second?
-
-2. A token was public on GitHub for ten minutes before you deleted the commit. Why is the incident not over?
+2. Deleting the commit does not invalidate the exposed token. Someone could have copied it during the ten minutes it was public, so the token must be revoked or rotated, and its usage during that period must be investigated.
